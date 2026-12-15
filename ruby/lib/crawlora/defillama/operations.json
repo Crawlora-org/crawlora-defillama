@@ -1,0 +1,1135 @@
+{
+  "platform": "defillama",
+  "operationCount": 27,
+  "operationIds": [
+    "defillama-block",
+    "defillama-categories",
+    "defillama-chain-history",
+    "defillama-chain-tvl-history",
+    "defillama-chains",
+    "defillama-coin-chart",
+    "defillama-coin-percentage",
+    "defillama-coin-prices",
+    "defillama-coin-prices-batch-history",
+    "defillama-coin-prices-first",
+    "defillama-coin-prices-historical",
+    "defillama-dex-summary",
+    "defillama-dexs",
+    "defillama-fee-summary",
+    "defillama-fees",
+    "defillama-open-interest",
+    "defillama-options",
+    "defillama-options-summary",
+    "defillama-pool-chart",
+    "defillama-protocol",
+    "defillama-protocols",
+    "defillama-stablecoin",
+    "defillama-stablecoin-chains",
+    "defillama-stablecoin-charts",
+    "defillama-stablecoin-prices",
+    "defillama-stablecoins",
+    "defillama-tvl"
+  ],
+  "methods": {
+    "categories": "defillama-categories",
+    "chains": "defillama-chains",
+    "chain_tvl_history": "defillama-chain-tvl-history",
+    "chain_history": "defillama-chain-history",
+    "block": "defillama-block",
+    "coin_chart": "defillama-coin-chart",
+    "coin_percentage": "defillama-coin-percentage",
+    "coin_prices": "defillama-coin-prices",
+    "coin_prices_batch_history": "defillama-coin-prices-batch-history",
+    "coin_prices_first": "defillama-coin-prices-first",
+    "coin_prices_historical": "defillama-coin-prices-historical",
+    "dexs": "defillama-dexs",
+    "fees": "defillama-fees",
+    "open_interest": "defillama-open-interest",
+    "options": "defillama-options",
+    "protocol": "defillama-protocol",
+    "protocols": "defillama-protocols",
+    "stablecoin_chains": "defillama-stablecoin-chains",
+    "stablecoin_charts": "defillama-stablecoin-charts",
+    "stablecoin_prices": "defillama-stablecoin-prices",
+    "stablecoin": "defillama-stablecoin",
+    "stablecoins": "defillama-stablecoins",
+    "dex_summary": "defillama-dex-summary",
+    "fee_summary": "defillama-fee-summary",
+    "options_summary": "defillama-options-summary",
+    "tvl": "defillama-tvl",
+    "pool_chart": "defillama-pool-chart"
+  },
+  "operations": {
+    "defillama-categories": {
+      "id": "defillama-categories",
+      "method": "GET",
+      "path": "/defillama/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-chains": {
+      "id": "defillama-chains",
+      "method": "GET",
+      "path": "/defillama/chains",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-chain-tvl-history": {
+      "id": "defillama-chain-tvl-history",
+      "method": "GET",
+      "path": "/defillama/chains/history",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-chain-history": {
+      "id": "defillama-chain-history",
+      "method": "GET",
+      "path": "/defillama/chains/{chain}/history",
+      "pathParams": [
+        "chain"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain name as DefiLlama publishes it; case-insensitive",
+          "in": "path",
+          "name": "chain",
+          "required": true,
+          "type": "string",
+          "x-example": "Ethereum"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-block": {
+      "id": "defillama-block",
+      "method": "GET",
+      "path": "/defillama/coins/block/{chain}/{timestamp}",
+      "pathParams": [
+        "chain",
+        "timestamp"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain identifier such as ethereum",
+          "in": "path",
+          "name": "chain",
+          "required": true,
+          "type": "string",
+          "x-example": "ethereum"
+        },
+        {
+          "description": "UNIX timestamp in seconds",
+          "in": "path",
+          "name": "timestamp",
+          "required": true,
+          "type": "integer",
+          "x-example": 1603964988
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-coin-chart": {
+      "id": "defillama-coin-chart",
+      "method": "GET",
+      "path": "/defillama/coins/chart",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "coins",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "span",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "1m",
+            "5m",
+            "15m",
+            "30m",
+            "1h",
+            "2h",
+            "4h",
+            "6h",
+            "12h",
+            "1d",
+            "2d",
+            "3d",
+            "1w",
+            "2w",
+            "3w",
+            "1M",
+            "2M",
+            "3M",
+            "6M",
+            "12M"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated {chain}:{address} coin list",
+          "in": "query",
+          "name": "coins",
+          "required": true,
+          "type": "string",
+          "x-example": "coingecko:bitcoin"
+        },
+        {
+          "description": "Earliest UNIX timestamp in seconds",
+          "in": "query",
+          "name": "start",
+          "type": "integer",
+          "x-example": 1700000000
+        },
+        {
+          "description": "Latest UNIX timestamp in seconds",
+          "in": "query",
+          "name": "end",
+          "type": "integer",
+          "x-example": 1702000000
+        },
+        {
+          "description": "Number of data points, 0 to 500",
+          "in": "query",
+          "name": "span",
+          "type": "integer",
+          "x-example": 10
+        },
+        {
+          "description": "Spacing between points",
+          "enum": [
+            "1m",
+            "5m",
+            "15m",
+            "30m",
+            "1h",
+            "2h",
+            "4h",
+            "6h",
+            "12h",
+            "1d",
+            "2d",
+            "3d",
+            "1w",
+            "2w",
+            "3w",
+            "1M",
+            "2M",
+            "3M",
+            "6M",
+            "12M"
+          ],
+          "in": "query",
+          "name": "period",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-coin-percentage": {
+      "id": "defillama-coin-percentage",
+      "method": "GET",
+      "path": "/defillama/coins/percentage",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "coins",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "look_forward",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "5m",
+            "15m",
+            "30m",
+            "1h",
+            "2h",
+            "4h",
+            "6h",
+            "12h",
+            "1d",
+            "2d",
+            "3d",
+            "1w",
+            "2w",
+            "3w",
+            "2M",
+            "3M",
+            "6M",
+            "12M"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated {chain}:{address} coin list",
+          "in": "query",
+          "name": "coins",
+          "required": true,
+          "type": "string",
+          "x-example": "coingecko:bitcoin"
+        },
+        {
+          "description": "UNIX timestamp in seconds; defaults to now",
+          "in": "query",
+          "name": "timestamp",
+          "type": "integer",
+          "x-example": 1700000000
+        },
+        {
+          "description": "Measure the window after the timestamp instead of before it; needs timestamp, otherwise the upstream returns no data",
+          "in": "query",
+          "name": "look_forward",
+          "type": "boolean",
+          "x-example": false
+        },
+        {
+          "description": "Window between data points",
+          "enum": [
+            "5m",
+            "15m",
+            "30m",
+            "1h",
+            "2h",
+            "4h",
+            "6h",
+            "12h",
+            "1d",
+            "2d",
+            "3d",
+            "1w",
+            "2w",
+            "3w",
+            "2M",
+            "3M",
+            "6M",
+            "12M"
+          ],
+          "in": "query",
+          "name": "period",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-coin-prices": {
+      "id": "defillama-coin-prices",
+      "method": "GET",
+      "path": "/defillama/coins/prices",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "coins",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated {chain}:{address} coin list",
+          "in": "query",
+          "name": "coins",
+          "required": true,
+          "type": "string",
+          "x-example": "coingecko:bitcoin,ethereum:0xdF574c24545E5FfEcb9a659c229253D4111d87e1"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-coin-prices-batch-history": {
+      "id": "defillama-coin-prices-batch-history",
+      "method": "GET",
+      "path": "/defillama/coins/prices/batch",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "coins",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "JSON object of {chain}:{address} specs to UNIX timestamp arrays",
+          "in": "query",
+          "name": "coins",
+          "required": true,
+          "type": "string",
+          "x-example": "{\"coingecko:ethereum\":[1666869543]}"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-coin-prices-first": {
+      "id": "defillama-coin-prices-first",
+      "method": "GET",
+      "path": "/defillama/coins/prices/first",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "coins",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated {chain}:{address} coin list",
+          "in": "query",
+          "name": "coins",
+          "required": true,
+          "type": "string",
+          "x-example": "coingecko:bitcoin"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-coin-prices-historical": {
+      "id": "defillama-coin-prices-historical",
+      "method": "GET",
+      "path": "/defillama/coins/prices/historical",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "coins",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated {chain}:{address} coin list",
+          "in": "query",
+          "name": "coins",
+          "required": true,
+          "type": "string",
+          "x-example": "coingecko:bitcoin"
+        },
+        {
+          "description": "UNIX timestamp in seconds",
+          "in": "query",
+          "name": "timestamp",
+          "required": true,
+          "type": "integer",
+          "x-example": 1648680149
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-dexs": {
+      "id": "defillama-dexs",
+      "method": "GET",
+      "path": "/defillama/overview/dexs",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "chain",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain name to scope the overview; omit for all chains",
+          "in": "query",
+          "name": "chain",
+          "type": "string",
+          "x-example": "Ethereum"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-fees": {
+      "id": "defillama-fees",
+      "method": "GET",
+      "path": "/defillama/overview/fees",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "chain",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "data_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "dailyFees",
+            "dailyRevenue",
+            "dailyHoldersRevenue",
+            "dailyProtocolRevenue",
+            "dailyUserFees",
+            "dailySupplySideRevenue",
+            "dailyBribesRevenue",
+            "dailyTokenTaxes",
+            "dailyAppFees",
+            "dailyAppRevenue"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain name to scope the overview; omit for all chains",
+          "in": "query",
+          "name": "chain",
+          "type": "string",
+          "x-example": "Ethereum"
+        },
+        {
+          "description": "Fee metric",
+          "enum": [
+            "dailyFees",
+            "dailyRevenue",
+            "dailyHoldersRevenue",
+            "dailyProtocolRevenue",
+            "dailyUserFees",
+            "dailySupplySideRevenue",
+            "dailyBribesRevenue",
+            "dailyTokenTaxes",
+            "dailyAppFees",
+            "dailyAppRevenue"
+          ],
+          "in": "query",
+          "name": "data_type",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-open-interest": {
+      "id": "defillama-open-interest",
+      "method": "GET",
+      "path": "/defillama/overview/open-interest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "chain",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain name to scope the overview; omit for all chains",
+          "in": "query",
+          "name": "chain",
+          "type": "string",
+          "x-example": "Ethereum"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-options": {
+      "id": "defillama-options",
+      "method": "GET",
+      "path": "/defillama/overview/options",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "chain",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "data_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "dailyNotionalVolume",
+            "dailyPremiumVolume"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain name to scope the overview; omit for all chains",
+          "in": "query",
+          "name": "chain",
+          "type": "string",
+          "x-example": "Ethereum"
+        },
+        {
+          "description": "Options volume metric",
+          "enum": [
+            "dailyNotionalVolume",
+            "dailyPremiumVolume"
+          ],
+          "in": "query",
+          "name": "data_type",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-protocol": {
+      "id": "defillama-protocol",
+      "method": "GET",
+      "path": "/defillama/protocol/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "DefiLlama protocol slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "uniswap"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-protocols": {
+      "id": "defillama-protocols",
+      "method": "GET",
+      "path": "/defillama/protocols",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-stablecoin-chains": {
+      "id": "defillama-stablecoin-chains",
+      "method": "GET",
+      "path": "/defillama/stablecoin/chains",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-stablecoin-charts": {
+      "id": "defillama-stablecoin-charts",
+      "method": "GET",
+      "path": "/defillama/stablecoin/charts",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "chain",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "stablecoin",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain name, case-insensitive; omit for all chains",
+          "in": "query",
+          "name": "chain",
+          "type": "string",
+          "x-example": "Ethereum"
+        },
+        {
+          "description": "Stablecoin id from /defillama/stablecoins",
+          "in": "query",
+          "name": "stablecoin",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-stablecoin-prices": {
+      "id": "defillama-stablecoin-prices",
+      "method": "GET",
+      "path": "/defillama/stablecoin/prices",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-stablecoin": {
+      "id": "defillama-stablecoin",
+      "method": "GET",
+      "path": "/defillama/stablecoin/{asset}",
+      "pathParams": [
+        "asset"
+      ],
+      "queryParams": [
+        {
+          "name": "chain",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "include_bridged",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "DefiLlama stablecoin id from /defillama/stablecoins",
+          "in": "path",
+          "name": "asset",
+          "required": true,
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Keep one chain in chainBalances and currentChainBalances, case-insensitive; names come from /defillama/stablecoin/chains",
+          "in": "query",
+          "name": "chain",
+          "type": "string",
+          "x-example": "Ethereum"
+        },
+        {
+          "description": "Keep dated points at or after this UNIX timestamp in seconds",
+          "in": "query",
+          "name": "start",
+          "type": "integer",
+          "x-example": 1767225600
+        },
+        {
+          "description": "Keep dated points at or before this UNIX timestamp in seconds",
+          "in": "query",
+          "name": "end",
+          "type": "integer",
+          "x-example": 1769904000
+        },
+        {
+          "default": true,
+          "description": "Set false to drop the bridgedTo breakdown from dated points",
+          "in": "query",
+          "name": "include_bridged",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-stablecoins": {
+      "id": "defillama-stablecoins",
+      "method": "GET",
+      "path": "/defillama/stablecoins",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "include_prices",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Include current stablecoin prices",
+          "in": "query",
+          "name": "include_prices",
+          "type": "boolean",
+          "x-example": true
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-dex-summary": {
+      "id": "defillama-dex-summary",
+      "method": "GET",
+      "path": "/defillama/summary/dexs/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "DefiLlama DEX protocol slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "uniswap"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-fee-summary": {
+      "id": "defillama-fee-summary",
+      "method": "GET",
+      "path": "/defillama/summary/fees/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "data_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "dailyFees",
+            "dailyRevenue",
+            "dailyHoldersRevenue",
+            "dailyProtocolRevenue",
+            "dailyUserFees",
+            "dailySupplySideRevenue",
+            "dailyBribesRevenue",
+            "dailyTokenTaxes",
+            "dailyAppFees",
+            "dailyAppRevenue"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "DefiLlama protocol slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "uniswap"
+        },
+        {
+          "description": "Fee metric",
+          "enum": [
+            "dailyFees",
+            "dailyRevenue",
+            "dailyHoldersRevenue",
+            "dailyProtocolRevenue",
+            "dailyUserFees",
+            "dailySupplySideRevenue",
+            "dailyBribesRevenue",
+            "dailyTokenTaxes",
+            "dailyAppFees",
+            "dailyAppRevenue"
+          ],
+          "in": "query",
+          "name": "data_type",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-options-summary": {
+      "id": "defillama-options-summary",
+      "method": "GET",
+      "path": "/defillama/summary/options/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "data_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "dailyNotionalVolume",
+            "dailyPremiumVolume"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "DefiLlama options venue slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "derive"
+        },
+        {
+          "description": "Options volume metric",
+          "enum": [
+            "dailyNotionalVolume",
+            "dailyPremiumVolume"
+          ],
+          "in": "query",
+          "name": "data_type",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-tvl": {
+      "id": "defillama-tvl",
+      "method": "GET",
+      "path": "/defillama/tvl/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "DefiLlama protocol slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "uniswap"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "defillama-pool-chart": {
+      "id": "defillama-pool-chart",
+      "method": "GET",
+      "path": "/defillama/yields/pool/{pool_id}",
+      "pathParams": [
+        "pool_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yield pool id from /defillama/yields/pools",
+          "in": "path",
+          "name": "pool_id",
+          "required": true,
+          "type": "string",
+          "x-example": "747c1d2a-c668-4682-b9f9-296708a3dd90"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

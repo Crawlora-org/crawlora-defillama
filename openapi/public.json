@@ -1,0 +1,1482 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "defillama.DefiLlamaResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "type": "object"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/defillama/categories": {
+      "get": {
+        "description": "Returns the complete protocol category value space with a live protocol count per category, derived from the DefiLlama protocol catalog. DefiLlama has no keyless category endpoint, so this discovery route is the authoritative enum source.",
+        "operationId": "defillama-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List DefiLlama protocol categories",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/chains": {
+      "get": {
+        "description": "Returns every chain DefiLlama tracks with its current TVL from the keyless /v2/chains API.",
+        "operationId": "defillama-chains",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List DefiLlama chains",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/chains/history": {
+      "get": {
+        "description": "Returns the daily DeFi TVL history for all chains from the keyless /v2/historicalChainTvl API.",
+        "operationId": "defillama-chain-tvl-history",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "All-chain TVL history",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/chains/{chain}/history": {
+      "get": {
+        "description": "Returns the daily TVL history for one chain from the keyless /v2/historicalChainTvl/{chain} API.",
+        "operationId": "defillama-chain-history",
+        "parameters": [
+          {
+            "description": "Chain name as DefiLlama publishes it; case-insensitive",
+            "in": "path",
+            "name": "chain",
+            "required": true,
+            "type": "string",
+            "x-example": "Ethereum"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One chain's TVL history",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/coins/block/{chain}/{timestamp}": {
+      "get": {
+        "description": "Returns the block height closest to a UNIX timestamp for one chain from the keyless coins.llama.fi /block API.",
+        "operationId": "defillama-block",
+        "parameters": [
+          {
+            "description": "Chain identifier such as ethereum",
+            "in": "path",
+            "name": "chain",
+            "required": true,
+            "type": "string",
+            "x-example": "ethereum"
+          },
+          {
+            "description": "UNIX timestamp in seconds",
+            "in": "path",
+            "name": "timestamp",
+            "required": true,
+            "type": "integer",
+            "x-example": 1603964988
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Closest block to a timestamp",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/coins/chart": {
+      "get": {
+        "description": "Returns price points at a regular interval for 1 to 100 coins from the keyless coins.llama.fi /chart API. span sets the number of points; period sets the spacing. Pass start or end, never both; the upstream rejects both together.",
+        "operationId": "defillama-coin-chart",
+        "parameters": [
+          {
+            "description": "Comma-separated {chain}:{address} coin list",
+            "in": "query",
+            "name": "coins",
+            "required": true,
+            "type": "string",
+            "x-example": "coingecko:bitcoin"
+          },
+          {
+            "description": "Earliest UNIX timestamp in seconds",
+            "in": "query",
+            "name": "start",
+            "type": "integer",
+            "x-example": 1700000000
+          },
+          {
+            "description": "Latest UNIX timestamp in seconds",
+            "in": "query",
+            "name": "end",
+            "type": "integer",
+            "x-example": 1702000000
+          },
+          {
+            "description": "Number of data points, 0 to 500",
+            "in": "query",
+            "name": "span",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "Spacing between points",
+            "enum": [
+              "1m",
+              "5m",
+              "15m",
+              "30m",
+              "1h",
+              "2h",
+              "4h",
+              "6h",
+              "12h",
+              "1d",
+              "2d",
+              "3d",
+              "1w",
+              "2w",
+              "3w",
+              "1M",
+              "2M",
+              "3M",
+              "6M",
+              "12M"
+            ],
+            "in": "query",
+            "name": "period",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Coin price chart",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/coins/percentage": {
+      "get": {
+        "description": "Returns the percentage price change for each coin from the keyless coins.llama.fi /percentage API. look_forward measures after the timestamp instead of before it.",
+        "operationId": "defillama-coin-percentage",
+        "parameters": [
+          {
+            "description": "Comma-separated {chain}:{address} coin list",
+            "in": "query",
+            "name": "coins",
+            "required": true,
+            "type": "string",
+            "x-example": "coingecko:bitcoin"
+          },
+          {
+            "description": "UNIX timestamp in seconds; defaults to now",
+            "in": "query",
+            "name": "timestamp",
+            "type": "integer",
+            "x-example": 1700000000
+          },
+          {
+            "description": "Measure the window after the timestamp instead of before it; needs timestamp, otherwise the upstream returns no data",
+            "in": "query",
+            "name": "look_forward",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Window between data points",
+            "enum": [
+              "5m",
+              "15m",
+              "30m",
+              "1h",
+              "2h",
+              "4h",
+              "6h",
+              "12h",
+              "1d",
+              "2d",
+              "3d",
+              "1w",
+              "2w",
+              "3w",
+              "2M",
+              "3M",
+              "6M",
+              "12M"
+            ],
+            "in": "query",
+            "name": "period",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Coin percentage change",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/coins/prices": {
+      "get": {
+        "description": "Returns current prices for 1 to 100 coins in the {chain}:{address} form, such as coingecko:ethereum, from the keyless coins.llama.fi /prices/current API.",
+        "operationId": "defillama-coin-prices",
+        "parameters": [
+          {
+            "description": "Comma-separated {chain}:{address} coin list",
+            "in": "query",
+            "name": "coins",
+            "required": true,
+            "type": "string",
+            "x-example": "coingecko:bitcoin,ethereum:0xdF574c24545E5FfEcb9a659c229253D4111d87e1"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Current coin prices",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/coins/prices/batch": {
+      "get": {
+        "description": "Returns each coin's price at each requested UNIX timestamp from the keyless coins.llama.fi /batchHistorical API. Pass coins as a JSON object mapping a {chain}:{address} spec to an array of timestamps, e.g. {\"coingecko:ethereum\":[1666869543],\"ethereum:0xdF...\":[1666876743]}.",
+        "operationId": "defillama-coin-prices-batch-history",
+        "parameters": [
+          {
+            "description": "JSON object of {chain}:{address} specs to UNIX timestamp arrays",
+            "in": "query",
+            "name": "coins",
+            "required": true,
+            "type": "string",
+            "x-example": "{\"coingecko:ethereum\":[1666869543]}"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Batch historical coin prices",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/coins/prices/first": {
+      "get": {
+        "description": "Returns the earliest recorded price for each coin from the keyless coins.llama.fi /prices/first API.",
+        "operationId": "defillama-coin-prices-first",
+        "parameters": [
+          {
+            "description": "Comma-separated {chain}:{address} coin list",
+            "in": "query",
+            "name": "coins",
+            "required": true,
+            "type": "string",
+            "x-example": "coingecko:bitcoin"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Earliest coin prices",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/coins/prices/historical": {
+      "get": {
+        "description": "Returns each coin's price at one UNIX timestamp in seconds from the keyless coins.llama.fi /prices/historical API.",
+        "operationId": "defillama-coin-prices-historical",
+        "parameters": [
+          {
+            "description": "Comma-separated {chain}:{address} coin list",
+            "in": "query",
+            "name": "coins",
+            "required": true,
+            "type": "string",
+            "x-example": "coingecko:bitcoin"
+          },
+          {
+            "description": "UNIX timestamp in seconds",
+            "in": "query",
+            "name": "timestamp",
+            "required": true,
+            "type": "integer",
+            "x-example": 1648680149
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Historical coin prices",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/overview/dexs": {
+      "get": {
+        "description": "Returns DEX venues with 24h, 7d, 30d, and all-time volume summaries from the keyless /overview/dexs API. Aggregate chart arrays are always excluded.",
+        "operationId": "defillama-dexs",
+        "parameters": [
+          {
+            "description": "Chain name to scope the overview; omit for all chains",
+            "in": "query",
+            "name": "chain",
+            "type": "string",
+            "x-example": "Ethereum"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "DEX volume overview",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/overview/fees": {
+      "get": {
+        "description": "Returns protocols with fee and revenue summaries from the keyless /overview/fees API, optionally scoped to one chain and one data_type.",
+        "operationId": "defillama-fees",
+        "parameters": [
+          {
+            "description": "Chain name to scope the overview; omit for all chains",
+            "in": "query",
+            "name": "chain",
+            "type": "string",
+            "x-example": "Ethereum"
+          },
+          {
+            "description": "Fee metric",
+            "enum": [
+              "dailyFees",
+              "dailyRevenue",
+              "dailyHoldersRevenue",
+              "dailyProtocolRevenue",
+              "dailyUserFees",
+              "dailySupplySideRevenue",
+              "dailyBribesRevenue",
+              "dailyTokenTaxes",
+              "dailyAppFees",
+              "dailyAppRevenue"
+            ],
+            "in": "query",
+            "name": "data_type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Fees and revenue overview",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/overview/open-interest": {
+      "get": {
+        "description": "Returns perpetual venues with open-interest summaries from the keyless /overview/open-interest API. An optional chain scopes the list the same way the DEX overview does; the chain names come from the unscoped response's allChains field.",
+        "operationId": "defillama-open-interest",
+        "parameters": [
+          {
+            "description": "Chain name to scope the overview; omit for all chains",
+            "in": "query",
+            "name": "chain",
+            "type": "string",
+            "x-example": "Ethereum"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Perpetual open-interest overview",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/overview/options": {
+      "get": {
+        "description": "Returns options venues with notional or premium volume summaries from the keyless /overview/options API.",
+        "operationId": "defillama-options",
+        "parameters": [
+          {
+            "description": "Chain name to scope the overview; omit for all chains",
+            "in": "query",
+            "name": "chain",
+            "type": "string",
+            "x-example": "Ethereum"
+          },
+          {
+            "description": "Options volume metric",
+            "enum": [
+              "dailyNotionalVolume",
+              "dailyPremiumVolume"
+            ],
+            "in": "query",
+            "name": "data_type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Options venue volume overview",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/protocol/{slug}": {
+      "get": {
+        "description": "Returns the public detail record for one DefiLlama protocol slug, including per-chain TVL history.",
+        "operationId": "defillama-protocol",
+        "parameters": [
+          {
+            "description": "DefiLlama protocol slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "uniswap"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a DefiLlama protocol",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/protocols": {
+      "get": {
+        "description": "Returns the public protocol catalog with chains, categories, and current TVL data from DefiLlama's keyless /protocols API.",
+        "operationId": "defillama-protocols",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List DefiLlama protocols",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/stablecoin/chains": {
+      "get": {
+        "description": "Returns the current stablecoin market cap for every chain from the keyless stablecoins.llama.fi /stablecoinchains API.",
+        "operationId": "defillama-stablecoin-chains",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Stablecoin market caps per chain",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/stablecoin/charts": {
+      "get": {
+        "description": "Returns the stablecoin market-cap history for all chains or one chain, optionally scoped to one stablecoin id, from the keyless stablecoins.llama.fi /stablecoincharts API.",
+        "operationId": "defillama-stablecoin-charts",
+        "parameters": [
+          {
+            "description": "Chain name, case-insensitive; omit for all chains",
+            "in": "query",
+            "name": "chain",
+            "type": "string",
+            "x-example": "Ethereum"
+          },
+          {
+            "description": "Stablecoin id from /defillama/stablecoins",
+            "in": "query",
+            "name": "stablecoin",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Stablecoin market-cap history",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/stablecoin/prices": {
+      "get": {
+        "description": "Returns the historical price series for all stablecoins from the keyless stablecoins.llama.fi /stablecoinprices API. The response is large; call it for periodic snapshots rather than per request.",
+        "operationId": "defillama-stablecoin-prices",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Historical stablecoin prices",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/stablecoin/{asset}": {
+      "get": {
+        "description": "Returns historical market cap and chain distribution for one stablecoin id from the keyless stablecoins.llama.fi /stablecoin/{asset} API. The full response is large (about 22 MB for Tether). The optional chain, start, end and include_bridged filters are applied by Crawlora to that response; without them it is returned unchanged.",
+        "operationId": "defillama-stablecoin",
+        "parameters": [
+          {
+            "description": "DefiLlama stablecoin id from /defillama/stablecoins",
+            "in": "path",
+            "name": "asset",
+            "required": true,
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Keep one chain in chainBalances and currentChainBalances, case-insensitive; names come from /defillama/stablecoin/chains",
+            "in": "query",
+            "name": "chain",
+            "type": "string",
+            "x-example": "Ethereum"
+          },
+          {
+            "description": "Keep dated points at or after this UNIX timestamp in seconds",
+            "in": "query",
+            "name": "start",
+            "type": "integer",
+            "x-example": 1767225600
+          },
+          {
+            "description": "Keep dated points at or before this UNIX timestamp in seconds",
+            "in": "query",
+            "name": "end",
+            "type": "integer",
+            "x-example": 1769904000
+          },
+          {
+            "default": true,
+            "description": "Set false to drop the bridgedTo breakdown from dated points",
+            "in": "query",
+            "name": "include_bridged",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one DefiLlama stablecoin",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/stablecoins": {
+      "get": {
+        "description": "Returns every stablecoin DefiLlama tracks with its circulating amounts from the keyless stablecoins.llama.fi /stablecoins API. Supply is nested under circulating[pegType]; the include_prices flag adds the current USD price where one exists.",
+        "operationId": "defillama-stablecoins",
+        "parameters": [
+          {
+            "description": "Include current stablecoin prices",
+            "in": "query",
+            "name": "include_prices",
+            "type": "boolean",
+            "x-example": true
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List DefiLlama stablecoins",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/summary/dexs/{slug}": {
+      "get": {
+        "description": "Returns the volume summary for one DEX protocol slug from the keyless /summary/dexs/{protocol} API.",
+        "operationId": "defillama-dex-summary",
+        "parameters": [
+          {
+            "description": "DefiLlama DEX protocol slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "uniswap"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One DEX protocol's volume summary",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/summary/fees/{slug}": {
+      "get": {
+        "description": "Returns one protocol's fee and revenue summary from the keyless /summary/fees/{protocol} API.",
+        "operationId": "defillama-fee-summary",
+        "parameters": [
+          {
+            "description": "DefiLlama protocol slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "uniswap"
+          },
+          {
+            "description": "Fee metric",
+            "enum": [
+              "dailyFees",
+              "dailyRevenue",
+              "dailyHoldersRevenue",
+              "dailyProtocolRevenue",
+              "dailyUserFees",
+              "dailySupplySideRevenue",
+              "dailyBribesRevenue",
+              "dailyTokenTaxes",
+              "dailyAppFees",
+              "dailyAppRevenue"
+            ],
+            "in": "query",
+            "name": "data_type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One protocol's fee and revenue summary",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/summary/options/{slug}": {
+      "get": {
+        "description": "Returns one options venue's volume summary from the keyless /summary/options/{protocol} API.",
+        "operationId": "defillama-options-summary",
+        "parameters": [
+          {
+            "description": "DefiLlama options venue slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "derive"
+          },
+          {
+            "description": "Options volume metric",
+            "enum": [
+              "dailyNotionalVolume",
+              "dailyPremiumVolume"
+            ],
+            "in": "query",
+            "name": "data_type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One options venue's volume summary",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/tvl/{slug}": {
+      "get": {
+        "description": "Returns the current USD TVL number for one DefiLlama protocol slug.",
+        "operationId": "defillama-tvl",
+        "parameters": [
+          {
+            "description": "DefiLlama protocol slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "uniswap"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get current protocol TVL",
+        "tags": [
+          "defillama"
+        ]
+      }
+    },
+    "/defillama/yields/pool/{pool_id}": {
+      "get": {
+        "description": "Returns one yield pool's APY and TVL history from the keyless yields.llama.fi /chart/{pool} API.",
+        "operationId": "defillama-pool-chart",
+        "parameters": [
+          {
+            "description": "Yield pool id from /defillama/yields/pools",
+            "in": "path",
+            "name": "pool_id",
+            "required": true,
+            "type": "string",
+            "x-example": "747c1d2a-c668-4682-b9f9-296708a3dd90"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/defillama.DefiLlamaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yield pool history",
+        "tags": [
+          "defillama"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "defillama"
+    }
+  ]
+}
